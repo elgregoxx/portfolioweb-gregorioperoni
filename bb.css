@@ -1,0 +1,70 @@
+:root {
+    --bg: #0b0e11;
+    --bg-alt: #15191e;
+    --accent: #00f2ff; /* Cyan eléctrico */
+    --accent-sec: #39ff14; /* Verde Terminal */
+    --text: #e1e1e1;
+    --text-dim: #8892b0;
+    --card: #1c2229;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; line-height: 1.6; }
+.container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+/* Navbar */
+.navbar { position: sticky; top: 0; background: rgba(11, 14, 17, 0.95); height: 70px; display: flex; align-items: center; z-index: 1000; border-bottom: 1px solid #222; }
+.nav-container { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: 'Fira Code', monospace; text-decoration: none; color: #fff; font-weight: bold; }
+.accent { color: var(--accent); }
+.nav-links { display: flex; gap: 20px; list-style: none; }
+.nav-links a { color: var(--text-dim); text-decoration: none; font-size: 0.9rem; transition: 0.3s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* Hero Terminal */
+.hero { padding: 100px 0; display: flex; align-items: center; min-height: 80vh; }
+.terminal-window { background: #000; border: 1px solid #333; border-radius: 8px; width: 100%; max-width: 650px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+.terminal-header { background: #222; padding: 10px; display: flex; gap: 8px; }
+.dot { height: 12px; width: 12px; border-radius: 50%; }
+.red { background: #ff5f56; } .yellow { background: #ffbd2e; } .green { background: #27c93f; }
+.terminal-body { padding: 25px; font-family: 'Fira Code', monospace; }
+.t-cmd { color: var(--accent-sec); }
+.t-cmd::before { content: "$ "; color: #fff; }
+.primary-title { font-size: 2.5rem; margin: 10px 0; color: var(--accent); }
+.secondary-title { color: var(--text-dim); font-size: 1.1rem; }
+.hero-summary { max-width: 600px; margin-top: 2rem; color: var(--text-dim); font-size: 1.1rem; }
+
+/* Skills & Cards */
+.section { padding: 80px 0; }
+.bg-alt { background: var(--bg-alt); }
+.section-title { margin-bottom: 3rem; font-size: 1.8rem; letter-spacing: 1px; }
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.skills-card { background: var(--card); padding: 30px; border-radius: 6px; border: 1px solid #222; }
+.accent-line { display: block; height: 3px; width: 40px; background: var(--accent); margin: 15px 0; }
+.accent-line.secondary { background: var(--accent-sec); }
+ul { list-style: none; }
+li { margin-bottom: 10px; padding-left: 20px; position: relative; color: var(--text-dim); }
+li::before { content: '>'; position: absolute; left: 0; color: var(--accent); }
+
+/* Experience */
+.timeline-item { border-left: 1px solid #333; padding-left: 25px; margin-bottom: 40px; position: relative; }
+.timeline-item::after { content: ''; position: absolute; left: -5px; top: 5px; height: 10px; width: 10px; background: var(--accent); border-radius: 50%; }
+.date { font-size: 0.8rem; color: var(--accent-sec); font-family: 'Fira Code', monospace; }
+
+/* Buttons */
+.btn { padding: 12px 25px; border-radius: 4px; text-decoration: none; font-weight: bold; display: inline-block; transition: 0.3s; }
+.btn-primary { background: var(--accent); color: #000; }
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,242,255,0.4); }
+.btn-secondary { border: 1px solid var(--accent); color: var(--accent); margin-left: 15px; }
+
+/* Projects */
+.project-card { background: var(--card); padding: 25px; border: 1px solid #222; border-radius: 6px; transition: 0.3s; }
+.project-card:hover { border-color: var(--accent); }
+.tag { font-size: 0.7rem; color: var(--accent-sec); font-weight: bold; }
+.project-link { display: block; margin-top: 20px; color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+
+@media (max-width: 768px) {
+    .nav-links { display: none; }
+    .primary-title { font-size: 1.8rem; }
+    .btn-secondary { margin-left: 0; margin-top: 15px; width: 100%; text-align: center; }
+}
